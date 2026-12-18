@@ -462,7 +462,7 @@ async function main() {
   }
 
   for (const r of notifyResults) {
-    content += `\n【${r.nickname}】\n`
+    content += `<br>\n【${r.nickname}】<br>\n`
     content += `  🎵 听歌领取: ${r.listen}<br>\n`
     if (r.status === '跳过') {
       content += `  ⏭ 当日已完成签到，本次跳过<br>\n`

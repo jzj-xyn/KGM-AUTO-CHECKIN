@@ -452,26 +452,26 @@ async function main() {
   }
 
   const title = `酷狗签到${hasError ? '异常' : '成功'} ${date}`
-  let content = `📅 日期: ${date}\n`
-  content += `📊 账号数: ${notifyResults.length}\n`
+  let content = `📅 日期: ${date}<br>\n`
+  content += `📊 账号数: ${notifyResults.length}<br>\n`
   const successCount = notifyResults.filter(r => r.status === '成功').length
   const failCount = notifyResults.length - successCount - skipCount
-  content += `✅ 成功: ${successCount}  ⏭ 跳过: ${skipCount}  ❌ 失败: ${failCount}\n`
+  content += `✅ 成功: ${successCount}  ⏭ 跳过: ${skipCount}  ❌ 失败: ${failCount}<br>\n`
   if (invalidCredList.length > 0) {
-    content += `⚠️ 需重新登录: ${invalidCredList.join('、')}\n`
+    content += `⚠️ 需重新登录: ${invalidCredList.join('、')}<br>\n`
   }
 
   for (const r of notifyResults) {
     content += `\n【${r.nickname}】\n`
-    content += `  🎵 听歌领取: ${r.listen}\n`
+    content += `  🎵 听歌领取: ${r.listen}<br>\n`
     if (r.status === '跳过') {
-      content += `  ⏭ 当日已完成签到，本次跳过\n`
+      content += `  ⏭ 当日已完成签到，本次跳过<br>\n`
       continue
     }
-    content += `  🎁 VIP领取: ${r.vipClaim} 次\n`
-    content += `  ⏰ VIP到期: ${r.vipExpiry}\n`
+    content += `  🎁 VIP领取: ${r.vipClaim} 次<br>\n`
+    content += `  ⏰ VIP到期: ${r.vipExpiry}<br>\n`
     if (r.error) {
-      content += `  ⚠️ 错误: ${r.error}\n`
+      content += `  ⚠️ 错误: ${r.error}<br>\n`
     }
   }
 
